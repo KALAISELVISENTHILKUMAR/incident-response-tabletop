@@ -1,0 +1,8 @@
+{"seq":1,"id":"e1","case":"INC-001","role":"analyst","action":"open","minute":0,"severity":"critical"}
+{"seq":2,"id":"e2","case":"INC-001","role":"analyst","action":"triage","minute":6}
+{"seq":3,"id":"e3","case":"INC-001","role":"lead","action":"escalate","minute":7}
+{"seq":4,"id":"e4","case":"INC-001","role":"commander","action":"approve","minute":8}
+{"seq":5,"id":"e5","case":"INC-001","role":"lead","action":"contain","minute":12}
+{"seq":6,"id":"e6","case":"INC-001","role":"lead","action":"close","minute":15}
+{"seq":7,"id":"e7","case":"INC-002","role":"analyst","action":"open","minute":17,"severity":"medium"}
+{"seq":8,"id":"e8","case":"INC-002","role":"analyst","action":"triage","minute":19}

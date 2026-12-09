@@ -1,0 +1,4 @@
+{"seq":1,"id":"e1","case":"INC-001","role":"analyst","action":"open","minute":0,"severity":"high"}
+{"seq":2,"id":"e2","case":"INC-001","role":"analyst","action":"triage","minute":10}
+{"seq":3,"id":"e3","case":"INC-001","role":"lead","action":"contain","minute":12}
+{"seq":4,"id":"e4","case":"INC-002","role":"analyst","action":"open","minute":20,"severity":"critical"}
