@@ -31,3 +31,39 @@ Roles are fixture labels, not authentication. “Contain” changes only a local
 exercise status: it does not execute commands, target systems or interact with
 other data. There is no network, threat-generation simulator, or live response.
 AI-assisted portfolio starter with synthetic examples and local tests.
+
+## Operator-owned live monitor
+
+Start the local foreground process, paste one JSON event per line, and watch
+for a JSON status update after each complete line. EOF (Ctrl+D on typical
+POSIX terminals) ends the run. For a reproducible shell demo:
+
+```sh
+python -u live.py < healthy.jsonl
+python -u live.py < blocked.jsonl
+```
+
+Example interactive inputs (the existing batch format works unchanged; the
+live variant also accepts an observer clock tick):
+
+```json
+{"seq":1,"id":"local-1","case":"DEMO","role":"analyst","action":"open","minute":0,"severity":"high"}
+{"seq":2,"id":"local-2","role":"observer","action":"tick","minute":31}
+{"seq":3,"id":"local-3","case":"DEMO","role":"analyst","action":"triage","minute":32}
+```
+
+Each update shows case status, escalation need and SLA age. Event fields are
+allowlisted; use opaque fictional case IDs, not names or free text. The
+monitor emits no raw record. State and duplicate event IDs are kept only in
+memory; line size, case count, and accepted sequence history are bounded. Structurally
+invalid events are not sequenced; send a corrected line with the reported
+sequence. Policy-denied events are sequenced so the exercise timeline is
+auditable, but do not change any case state. This includes unauthorized
+approvals. End status is 0 if clean, 1 if an action was denied, or 2 if
+any malformed input was seen. On process exit, replay an operator-owned
+input stream if you need to rebuild state; there is no persistence or IPC
+beyond stdin/stdout.
+
+“Live” here means reacting to real arrival of local exercise records, not live
+incident response. Roles are unauthenticated synthetic labels. Commands never
+send messages, contain systems, or interact with any external service.
